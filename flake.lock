@@ -119,11 +119,11 @@
         "treefmt-nix": "treefmt-nix"
       },
       "locked": {
-        "lastModified": 1795694986,
-        "narHash": "sha256-EvNCFF9VxTbMaVv1NsbdTf+WWaN2eQrjTPRXR+mL0uQ=",
+        "lastModified": 1796161588,
+        "narHash": "sha256-yaffykP8k78mejHpqAZRZyyjiOsd0CqR3pUyS4BJovQ=",
         "owner": "tophcodes",
         "repo": "devkit",
-        "rev": "4196afbec31e12c5d3129061f55bfe7cd46d192f",
+        "rev": "2a0d484d644992f97ddf10f20ce3ca13089402cd",
         "type": "github"
       },
       "original": {
