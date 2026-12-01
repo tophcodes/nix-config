@@ -1,6 +1,12 @@
 {config, ...}: let
   unicode = code: builtins.fromJSON ''"${code}" '';
 in {
+  # oh-my-posh calls set_poshcontext before every render, and its init defines
+  # an empty one. This definition has to load after that init, which
+  # interactiveShellInit does; an autoloaded function file would never load
+  # because the name is already taken.
+  programs.fish.interactiveShellInit = builtins.readFile ./set_poshcontext.fish;
+
   programs.oh-my-posh = {
     enable = true;
     enableNushellIntegration = config.programs.nushell.enable;
@@ -27,56 +33,40 @@ in {
           type = "prompt";
           newline = true;
           segments = [
-            {
-              foreground = "p:blue";
-              style = "plain";
-              template = "{{ .UserName }}@{{ .HostName }} ";
-              type = "session";
-              min_width = 100;
-            }
+            # Inside a jj repository the path reads <repo>/<subdir>, with the
+            # repository named after the main checkout even from a secondary
+            # workspace (POSH_REPO_PATH, set by set_poshcontext). Elsewhere it
+            # is the full path.
             {
               foreground = "p:pink";
               style = "plain";
-              template = "{{ .Path }} ";
+              template = "{{ if .Env.POSH_REPO_PATH }}{{ .Env.POSH_REPO_PATH }}{{ else }}{{ .Path }}{{ end }} ";
               type = "path";
               properties = {
                 home_icon = "~";
-                style = "letter";
-                mapped_locations = {
-                  "~/code/hausgold/env/projects" = "hg-env";
-                  "~/code/hausgold" = "hg";
-                  "~/code/opensource" = "oss";
-                  "~/code/own" = "own";
-                };
+                style = "full";
               };
             }
             {
               foreground = "p:os";
               style = "plain";
-              template = ''{{ if .Env.IN_NIX_SHELL }}󱄅 {{ trimSuffix "-env" .Env.name }} {{ end }}'';
+              template = ''{{ if .Env.IN_NIX_SHELL }}󱄅{{ $name := trimSuffix "-env" .Env.name }}{{ if and (ne $name "default") (ne $name .Env.POSH_REPO) }} {{ $name }}{{ end }} {{ end }}'';
               type = "text";
             }
             # In a colocated repo git HEAD is permanently detached: jj points it at
             # the parent of the working-copy commit, because that commit is
             # rewritten on every file change and no branch can follow it. The git
             # segment would read "detached at <sha>" forever, so it stands down
-            # (`disable_with_jj` below) and this one answers instead with change id,
-            # nearest ancestor bookmark, and whether the working copy is dirty.
+            # (`disable_with_jj` below) and this one answers instead, from
+            # devkit's jj-where through set_poshcontext. A muster session puts
+            # its own bookmark under every workspace, so the nearest bookmark
+            # names the session.
             {
               foreground = "p:lavender";
-              template = "{{ .ChangeID }}${unicode "{{ if .ClosestBookmarks }} \\ue725 {{ .ClosestBookmarks }}{{ end }}"}{{ if .Working.Changed }} *{{ end }} ";
+              template = "{{ if .Env.POSH_JJ_BOOKMARK }}<b>{{ .Env.POSH_JJ_BOOKMARK }}</b>{{ if ne .Env.POSH_JJ_AHEAD \"0\" }}<p:blue>+{{ .Env.POSH_JJ_AHEAD }}</>{{ end }}{{ if .Env.POSH_JJ_REMOTE }} {{ .Env.POSH_JJ_REMOTE }}{{ end }} {{ end }}{{ if .Env.POSH_JJ_CHANGES }}({{ .Env.POSH_JJ_CHANGES }}) {{ end }}{{ if .Env.POSH_JJ_PARENT }}<d>{{ truncE 40 .Env.POSH_JJ_PARENT }}</d> {{ end }}";
               style = "plain";
-              type = "jujutsu";
+              type = "text";
               min_width = 70;
-              properties = {
-                # The shortest unique prefix is two or three characters and
-                # unreadable out of context; `jj log` itself shows eight.
-                change_id_min_len = 8;
-                # One `jj` call per prompt. It reads state rather than creating a
-                # new working-copy commit: `ignore_working_copy` defaults to true,
-                # so the prompt never snapshots.
-                fetch_status = true;
-              };
             }
             {
               foreground = "p:lavender";
@@ -101,35 +91,30 @@ in {
           ];
         }
         {
-          alignment = "right";
+          alignment = "left";
           type = "prompt";
+          newline = true;
           segments = [
+            {
+              foreground = "p:pink";
+              style = "plain";
+              template = "{{ .FormattedMs }} ";
+              type = "executiontime";
+              properties = {
+                style = "austin";
+                threshold = 1000;
+              };
+            }
             {
               foreground = "p:red";
               background = "p:surface";
               style = "plain";
-              template = unicode "{{ if .Error }}\\uf06d {{ .String }}{{ end }}";
+              template = unicode "{{ if .Error }}\\uf06d {{ .String }} {{ end }}";
               type = "status";
               properties = {
                 always_enabled = true;
               };
             }
-            {
-              foreground = "p:pink";
-              style = "plain";
-              template = " {{ .FormattedMs }}";
-              type = "executiontime";
-              properties = {
-                style = "austin";
-              };
-            }
-          ];
-        }
-        {
-          alignment = "left";
-          type = "prompt";
-          newline = true;
-          segments = [
             {
               foreground = "p:closer";
               template = "λ";
