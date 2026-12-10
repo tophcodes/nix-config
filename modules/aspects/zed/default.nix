@@ -19,7 +19,7 @@ in {
       pkgs.zed-editor
       # The Nix extension declares both `nil` and `nixd` and starts every
       # server it finds on PATH. nixd is here because only it evaluates the
-      # flake, which is what completes `bosun.*` and home-manager option
+      # flake, which is what completes NixOS and home-manager option
       # names; settings.json disables nil so diagnostics are not doubled.
       pkgs.nixd
       pkgs.alejandra
