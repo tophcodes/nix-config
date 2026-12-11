@@ -12,6 +12,8 @@
     ...
   }: {
     devkit.packages = [pkgs.watchexec];
+    # Patches quote upstream's text, including the lines they remove.
+    devkit.fixtures = ["**/testdata/**" ".prose-check/**" "scripts/*.patch"];
 
     _module.args.pkgs = import inputs.nixpkgs {
       inherit system;
