@@ -22,6 +22,9 @@ in {
         cursor_trail = "1";
         window_padding_width = "3 3";
         paste_actions = "no-op";
+        # kitty also remembers the maximized state; one window closed while
+        # maximized makes every new one request maximize from Hyprland.
+        remember_window_size = "no";
         # font_family = "Monaspace Neon NF";
 
         # Transparency (opacity controlled by Stylix)
