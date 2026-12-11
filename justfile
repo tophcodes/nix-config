@@ -14,6 +14,10 @@ test:
 fmt:
     nix fmt
 
+# build herdr-app from source on an Intel Mac and install it there
+herdr-app-macos host="vasa":
+    scripts/herdr-app-macos {{ host }}
+
 # everything CI checks
 check:
     nix flake check

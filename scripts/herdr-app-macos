@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+# Builds herdr-app on an Intel Mac over ssh and installs it the way upstream's
+# scripts/install-macos does: ~/Applications/Herdr.app, linked as
+# ~/.local/bin/herdr-app. Upstream publishes macOS release builds for Apple
+# silicon only, and nixpkgs no longer builds for x86_64-darwin, so the Mac
+# builds from the release tag with its own rustup cargo.
+#
+# Usage: scripts/herdr-app-macos [host]    (host defaults to vasa)
+#
+# The version is the one packages/herdr-desktop pins. The build applies
+# herdr-app-touch-bar.patch, a port of zed-industries/zed#65186 (open): without
+# it, closing a window on a Mac with a Touch Bar aborts the app. Drop the patch
+# once upstream's vendored GPUI carries the fix.
+#
+# A running Herdr keeps running: install-macos replaces the binary atomically,
+# and the new build starts with the next launch.
+set -euo pipefail
+
+host=${1:-vasa}
+root=$(cd "$(dirname "$0")/.." && pwd)
+version=$(nix eval --raw "$root#herdr-desktop.version")
+# Zig 0.16 from nixpkgs 26.05, the last release that builds for x86_64-darwin.
+zig=github:NixOS/nixpkgs/nixpkgs-26.05-darwin#zig_0_16
+
+ssh "$host" mkdir -p .cache/herdr-app-build
+scp -q "$root/scripts/herdr-app-touch-bar.patch" "$host:.cache/herdr-app-build/touch-bar.patch"
+ssh "$host" bash -s -- "$version" "$zig" <<'REMOTE'
+set -euo pipefail
+version=$1 zig=$2
+build=$HOME/.cache/herdr-app-build
+src=$build/herdr-app-$version
+
+# A checkout from an earlier run keeps its cargo target directory; its tracked
+# files go back to the tag before the patch applies again.
+if [[ ! -d $src ]]; then
+  rm -rf "$src.tmp"
+  git clone --quiet --depth 1 --branch "v$version" --recurse-submodules \
+    --shallow-submodules https://github.com/herdrdev/herdr-app.git "$src.tmp"
+  mv "$src.tmp" "$src"
+fi
+git -C "$src" checkout --quiet -- .
+git -C "$src" apply "$build/touch-bar.patch"
+
+ZIG=$(nix build --no-link --print-out-paths "$zig")/bin/zig
+export ZIG
+export PATH=$HOME/.cargo/bin:$PATH
+"$src/scripts/install-macos"
+"$HOME/.local/bin/herdr-app" --version
+REMOTE
