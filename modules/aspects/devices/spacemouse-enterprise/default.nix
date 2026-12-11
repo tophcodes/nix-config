@@ -40,5 +40,15 @@
         '';
       })
     ];
+
+    # Hidraw access for the motion axes, read by spacenavd and by applications
+    # that open the device directly.
+    services.udev.extraRules = ''
+      # SpaceMouse Enterprise
+      SUBSYSTEM=="hidraw", ATTRS{idVendor}=="256f", MODE="0666"
+    '';
+
+    # 3DConnexion support
+    hardware.spacenavd.enable = true;
   };
 }
