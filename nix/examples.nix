@@ -16,7 +16,11 @@ in {
       pkgs = import inputs.unstable {
         inherit system;
         config.allowUnfree = true;
-        overlays = [inputs.devkit.overlays.helix];
+        overlays = [
+          inputs.devkit.overlays.helix
+          # The browser aspect takes its Firefox add-ons from `pkgs.nur`.
+          inputs.nur.overlays.default
+        ];
       };
       extraSpecialArgs = {inherit inputs;};
       modules =

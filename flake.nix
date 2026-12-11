@@ -33,6 +33,21 @@
       url = "git+https://codeberg.org/wvhulle/bootvine";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    flatpak.url = "github:gmodena/nix-flatpak/?ref=v0.6.0";
+    nur = {
+      url = "github:nix-community/NUR";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    # No nixpkgs follows: upstream builds and caches only against its own
+    # pinned nixpkgs-unstable, and following ours misses cache.numtide.com.
+    llm-agents.url = "github:numtide/llm-agents.nix";
+    # No nixpkgs follows either, so vicinae.cachix.org keeps serving the build.
+    vicinae.url = "github:vicinaehq/vicinae";
+    vicinae-extensions = {
+      url = "github:vicinaehq/extensions";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.vicinae.follows = "vicinae";
+    };
   };
 
   # `flakeModules.default` carries everything another flake imports. The files
