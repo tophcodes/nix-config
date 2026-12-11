@@ -6,12 +6,14 @@ this one and adds the servers, the services and the secrets.
 
 ## Layout
 
-- `modules/aspects/<name>/` is one feature. Its `default.nix` is a
+- `modules/aspects/<area>/<name>/` is one feature. Its `default.nix` is a
   [flake-parts](https://flake.parts) module that writes
   `flake.modules.homeManager.<name>`, `flake.modules.nixos.<name>` or both.
   A host gets the feature by importing that module; aspects have no `enable`
-  option.
-- `modules/aspects/<name>/config/` holds the files the application reads.
+  option. The area groups features by topic (`desktop`, `editors`, `dev`,
+  `apps`, `media`, `hardware`, `system`) and does not appear in the module's
+  name.
+- `modules/aspects/<area>/<name>/config/` holds the files the application reads.
   home-manager links them out of the store into the working copy, so an edit
   takes effect without a rebuild and a setting the application writes lands
   in git.
