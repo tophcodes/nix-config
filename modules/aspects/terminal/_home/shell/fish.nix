@@ -18,7 +18,22 @@ in {
       ${env}
     '';
 
+    interactiveShellInit = ''
+      # Kitty shell integration - enables command markers and sticky command display
+      if set -q KITTY_INSTALLATION_DIR
+        set --global KITTY_SHELL_INTEGRATION enabled
+        source "$KITTY_INSTALLATION_DIR/shell-integration/fish/vendor_conf.d/kitty-shell-integration.fish"
+        set --prepend fish_complete_path "$KITTY_INSTALLATION_DIR/shell-integration/fish/vendor_completions.d"
+      end
+
+      complete -c dev -f -a "(nix eval --json .#devShells.x86_64-linux --apply builtins.attrNames 2>/dev/null | string trim -c '[]' | string split ',' | string trim -c '\"')"
+    '';
+
     functions = {
+      dev = {
+        description = "Enter a named nix devshell in fish";
+        body = "nix develop .#$argv[1] --command fish";
+      };
       fish_title = {
         description = "Window title with SSH host context";
         body = ''
@@ -187,6 +202,7 @@ in {
       "gpl" = "git pull";
       "gsw" = "git switch";
       "gswc" = "git switch -c";
+      "pro" = "gh pr view --web";
 
       # System
       "iso-date" = "date -u +\"%Y-%m-%dT%H:%M:%SZ\"";
