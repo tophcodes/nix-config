@@ -19,6 +19,10 @@
         herdr-desktop = inputs'.master.legacyPackages.callPackage ../../packages/herdr-desktop/package.nix {
           inherit (config.packages) herdr-core;
         };
+        # Same reason: active-window is a package of this directory.
+        quick-zeal = pkgs.callPackage ../../packages/quick-zeal/package.nix {
+          inherit (config.packages) active-window;
+        };
       };
   };
 }
