@@ -1,0 +1,92 @@
+{
+   "$schema": "https://vicinae.com/schemas/config.json",
+   "font": {
+      "normal": {
+         "size": 13
+      }
+   },
+   "theme": {
+      "dark": {
+         "icon_theme": "BreezeX-RoséPine"
+      }
+   },
+   "providers": {
+      "@knoopx/vicinae-extension-github-0": {
+         "preferences": {
+            "defaultIssueFilter": "my",
+            "defaultRepositoryFilter": "my",
+            "numberOfResults": "50"
+         }
+      },
+      "applications": {
+         "entrypoints": {
+            "A Fisherman's Tale": {
+               "enabled": true
+            },
+            "A Fisherman's Tale 2": {
+               "enabled": true
+            },
+            "aerc": {
+               "enabled": false
+            },
+            "alvr": {
+               "enabled": false
+            },
+            "antimony": {
+               "enabled": true
+            },
+            "bambustudio": {
+               "enabled": false
+            },
+            "com.bambulab.BambuStudio": {
+               "enabled": false
+            },
+            "gimp": {
+               "alias": "GIMP"
+            }
+         }
+      },
+      "core": {
+         "entrypoints": {
+            "about": {
+               "enabled": false
+            },
+            "keybind-settings": {
+               "enabled": false
+            },
+            "manage-fallback": {
+               "enabled": false
+            },
+            "open-default-config": {
+               "enabled": false
+            },
+            "sponsor": {
+               "enabled": false
+            },
+            "store": {
+               "enabled": false
+            }
+         }
+      },
+      "developer": {
+         "entrypoints": {
+            "create": {
+               "enabled": false
+            }
+         }
+      },
+      "power": {
+         "entrypoints": {
+            "hibernate": {
+               "enabled": false
+            },
+            "sleep": {
+               "enabled": false
+            },
+            "suspend": {
+               "enabled": false
+            }
+         }
+      }
+   }
+}
