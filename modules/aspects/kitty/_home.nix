@@ -45,8 +45,8 @@ in {
     xdg.configFile."kitty/open-actions.conf".text = ''
       # ~/pod is the Obsidian vault, and a pod.toph.so URL path is the vault
       # path, so a clicked note belongs in Obsidian rather than the browser.
-      # Addressed by absolute path: a second, unregistered .obsidian directory
-      # lives under the vault, which makes the vault name ambiguous.
+      # Addressed by absolute path: the vault contains a second, unregistered
+      # .obsidian directory, which makes the vault name ambiguous.
       # Limitation: ''${FILE_PATH} is unquoted, so a path containing spaces
       # produces a broken URI. Encode in a wrapper script if that ever happens.
       protocol https
