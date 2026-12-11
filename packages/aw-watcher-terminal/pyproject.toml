@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aw-watcher-terminal"
+version = "0.1.0"
+description = "ActivityWatch watcher that tracks programs running inside terminal emulators"
+requires-python = ">=3.11"
+dependencies = ["psutil>=5.9", "requests>=2.31"]
+
+[project.scripts]
+aw-watcher-terminal = "aw_watcher_terminal.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
