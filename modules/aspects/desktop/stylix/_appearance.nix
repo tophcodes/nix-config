@@ -38,7 +38,6 @@
 
   home.packages = with pkgs; [
     font-manager
-    google-fonts
     kdePackages.kcharselect
   ];
 
