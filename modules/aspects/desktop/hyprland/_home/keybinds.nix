@@ -457,6 +457,7 @@ in {
     extraLuaFiles = {
       workspace_pair.content = ./lua/workspace_pair.lua;
       window_actions.content = ./lua/window_actions.lua;
+      steam_games.content = ./lua/steam_games.lua;
     };
   };
 
