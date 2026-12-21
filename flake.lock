@@ -534,6 +534,22 @@
         "type": "github"
       }
     },
+    "nixpkgs-darwin": {
+      "locked": {
+        "lastModified": 1797808778,
+        "narHash": "sha256-OBOJIsZD7pzrbhzCy5jLTwCcGDG92OPzsnWQpHQ8Zqg=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "e2f7c39b04b4a41c4d72507589171bc692d3554e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixpkgs-26.05-darwin",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "nixpkgs-lib": {
       "locked": {
         "lastModified": 1793504054,
@@ -691,6 +707,7 @@
         "master": "master",
         "musnix": "musnix",
         "nixpkgs": "nixpkgs_3",
+        "nixpkgs-darwin": "nixpkgs-darwin",
         "noctalia": "noctalia",
         "nur": "nur",
         "stylix": "stylix",

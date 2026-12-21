@@ -6,6 +6,9 @@
     unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     # herdr-core and herdr-desktop need helpers only nixpkgs master has.
     master.url = "github:NixOS/nixpkgs/master";
+    # vasa is x86_64-darwin; the release's darwin channel carries the cache
+    # for that platform.
+    nixpkgs-darwin.url = "github:NixOS/nixpkgs/nixpkgs-26.05-darwin";
 
     flake-parts.url = "github:hercules-ci/flake-parts";
     import-tree.url = "github:vic/import-tree";
