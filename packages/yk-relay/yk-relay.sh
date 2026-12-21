@@ -43,7 +43,8 @@ read -r -d '' REMOTE <<'EOF' || true
 set -euo pipefail
 expected=$1
 sudo -v
-ports() { sudo usbip port 2>/dev/null | sed -n 's/^Port \([0-9]*\):.*/\1/p' | sort; }
+# usbip port reads the vhci status without root; under sudo it printed no ports.
+ports() { usbip port 2>/dev/null | sed -n 's/^Port \([0-9]*\):.*/\1/p' | sort; }
 before=$(ports)
 attached=""
 detach() {
@@ -119,7 +120,7 @@ for _ in $(seq 50); do
   nc -z localhost "$PORT" 2>/dev/null && break
   sleep 0.1
 done
-nc -z localhost "$PORT" || {
+nc -z localhost "$PORT" 2>/dev/null || {
   echo "yk-relay: server did not come up" >&2
   exit 1
 }
