@@ -93,7 +93,8 @@
 
       # Console emulation, started from Steam as a non-Steam game. Each core is
       # one system: NES, SNES, GB/GBC/GBA, Master System/Mega Drive/Game Gear,
-      # N64, PS1. beetle-psx-hw needs a PS1 BIOS in ~/.config/retroarch/system.
+      # N64, PS1. beetle-psx-hw needs a PS1 BIOS in ~/.config/retroarch/system;
+      # pcsx-rearmed runs PS1 games without one through its built-in HLE BIOS.
       (retroarch.withCores (cores:
         with cores; [
           mesen
@@ -102,6 +103,7 @@
           genesis-plus-gx
           mupen64plus
           beetle-psx-hw
+          pcsx-rearmed
         ]))
 
       gamescope
