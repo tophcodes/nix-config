@@ -1,5 +1,10 @@
 # GTK and Qt themes, and the fonts Stylix hands to every application.
-{pkgs, ...}: {
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}: {
   gtk = {
     enable = true;
 
@@ -37,11 +42,20 @@
   };
 
   home.packages = with pkgs; [
+    adwaita-fonts # GTK's default interface font
     font-manager
     kdePackages.kcharselect
   ];
 
   fonts.fontconfig.enable = true;
+
+  # fontconfig decides by a directory's mtime whether its cache is stale. The
+  # profile's font directory keeps its path and, like every store path, the
+  # mtime 1970, so the cache would list removed fonts forever and applications
+  # that match one draw empty boxes.
+  home.activation.clearFontCache = lib.hm.dag.entryAfter ["installPackages"] ''
+    run rm -rf "${config.xdg.cacheHome}/fontconfig"
+  '';
 
   stylix.fonts = {
     monospace = {
