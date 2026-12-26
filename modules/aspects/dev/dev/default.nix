@@ -42,7 +42,9 @@
       tea
 
       # Scripting: global interpreter for ad-hoc scripts (project-pinned versions go in per-repo devShells)
-      (python3.withPackages (ps: with ps; [requests]))
+      # Without its `doc` output, which home.extraOutputsToInstall would pull in
+      # and which does not build in the pinned unstable.
+      ((python3.withPackages (ps: with ps; [requests])) // {doc = null;})
 
       # BMAD
       sox
