@@ -36,7 +36,6 @@
 
       # CAD
       freecad
-      blender
       inputs.self.packages.${system}.solidcraft
       openscad
       antimony
