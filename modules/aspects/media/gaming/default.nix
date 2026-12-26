@@ -109,7 +109,6 @@
       gamescope
       gamemode # performance mode
       mangohud # performance overlays
-      alvr
 
       input-remapper
     ];

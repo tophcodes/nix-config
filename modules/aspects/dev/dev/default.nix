@@ -38,7 +38,6 @@
       claude-monitor
       inputs.llm-agents.packages.${system}.ccusage
       inputs.llm-agents.packages.${system}.ck
-      devenv
       gitui
       tea
 
