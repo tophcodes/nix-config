@@ -22,7 +22,7 @@
       # storytold Craft suite
       photocraft
       lightcraft
-      inputs.master.legacyPackages.${system}.filmcraft # not in the pinned unstable yet
+      filmcraft
       inputs.self.packages.${system}.effectcraft
       soundcraft
       # rawtherapee
@@ -35,9 +35,8 @@
       aseprite # Yes I have a license
 
       # CAD
-      # From master for the newer releases; both are in the binary cache there.
-      inputs.master.legacyPackages.${system}.freecad
-      inputs.master.legacyPackages.${system}.blender
+      freecad
+      blender
       inputs.self.packages.${system}.solidcraft
       openscad
       antimony
