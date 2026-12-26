@@ -7,7 +7,9 @@
     ...
   }: let
     defaultApplicationPackages = with pkgs; [
-      nautilus # file viewer
+      # Earlier entries win for a type several packages handle.
+      inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default # file manager; not in the pinned unstable yet
+      nautilus # fallback for archive types luciole does not open
       loupe # image viewer
       pdfcraft # pdf viewer
       # kdePackages.ark # Archives
@@ -54,7 +56,6 @@
 
         tabiew # csv viewer
         trashy # Freedesktop trash management (Rust)
-        inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default # File manager; not in the pinned unstable yet
 
         # Productivity
         obsidian # Note taking
