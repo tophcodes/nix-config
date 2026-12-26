@@ -41,6 +41,7 @@ pkgs.rustPlatformUnstable.buildRustPackage rec {
   buildInputs = with pkgs; [
     alsa-lib
     openssl
+    sqlite
     vulkan-headers
     vulkan-loader
   ];

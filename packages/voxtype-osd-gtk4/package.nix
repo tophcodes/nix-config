@@ -39,6 +39,7 @@ pkgs.rustPlatformUnstable.buildRustPackage rec {
   buildInputs = with pkgs; [
     alsa-lib
     openssl
+    sqlite
     gtk4-layer-shell
   ];
 
