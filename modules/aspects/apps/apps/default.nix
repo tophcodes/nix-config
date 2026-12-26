@@ -1,4 +1,4 @@
-{
+{inputs, ...}: {
   # Desktop applications and the default handlers for files opened from a
   # file manager or a link.
   flake.modules.homeManager.apps = {
@@ -54,6 +54,7 @@
 
         tabiew # csv viewer
         trashy # Freedesktop trash management (Rust)
+        inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default # File manager; not in the pinned unstable yet
 
         # Productivity
         obsidian # Note taking

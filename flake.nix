@@ -30,6 +30,10 @@
       url = "github:noctalia-dev/noctalia";
       inputs.nixpkgs.follows = "unstable";
     };
+    luciole = {
+      url = "github:noctalia-dev/luciole/v1.3.0";
+      inputs.nixpkgs.follows = "unstable";
+    };
     musnix.url = "github:musnix/musnix";
     tuicr.url = "github:agavra/tuicr";
     bootvine = {

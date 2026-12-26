@@ -461,6 +461,27 @@
         "type": "github"
       }
     },
+    "luciole": {
+      "inputs": {
+        "nixpkgs": [
+          "unstable"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797938808,
+        "narHash": "sha256-gYDbi+9Ljy+xsvdeybLBd1XZ0yYAG3+ZpbOVKqJK5lQ=",
+        "owner": "noctalia-dev",
+        "repo": "luciole",
+        "rev": "36ce1a3913c47397f4da41cc68fe0b720d3ade15",
+        "type": "github"
+      },
+      "original": {
+        "owner": "noctalia-dev",
+        "ref": "v1.3.0",
+        "repo": "luciole",
+        "type": "github"
+      }
+    },
     "master": {
       "locked": {
         "lastModified": 1795691808,
@@ -704,6 +725,7 @@
         "home-manager": "home-manager",
         "import-tree": "import-tree_3",
         "llm-agents": "llm-agents",
+        "luciole": "luciole",
         "master": "master",
         "musnix": "musnix",
         "nixpkgs": "nixpkgs_3",
